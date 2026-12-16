@@ -39,7 +39,7 @@ CREATE TABLE Hija (
 | Enunciado | Solución |
 |---|---|
 | **1‑N**: "cada pedido puede tener varios pagos; cada pago es de un pedido" | FK `pedidoId NOT NULL` en `Pagos` (lado N). Sin UNIQUE. |
-| **1‑1 / 0..1**: "cada producto tiene como máximo una garantía; cada garantía es de un producto" | FK `productoId NOT NULL UNIQUE` en `Garantias`. |
+| **1‑1 / 0..1**: "cada producto tiene como máximo una garantía; cada garantía es de un producto" | FK `productoId NOT NULL UNIQUE` en `Tabla`. |
 | **N‑M**: "un cliente valora muchos productos, un producto es valorado por muchos clientes" | Tabla intermedia con 2 FK `NOT NULL` + atributos. |
 | **N‑M sin repetir**: "un cliente no puede valorar dos veces el mismo producto" | + `UNIQUE (clienteId, productoId)` |
 | **N‑1 desde tabla existente**: "cada pedido va en un envío, un envío tiene varios pedidos" | Crear `Envios` y añadir `envioId INT` (FK) en `Pedidos` (ver ALTER abajo). |
